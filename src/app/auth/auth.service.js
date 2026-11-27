@@ -1,6 +1,5 @@
 import userRepo from "../user/user.repository.js";
 import authRepo from "./auth.repository.js";
-import { toMS } from "../../common/utils/time.js";
 import { sendMail } from "../../common/email/nodemailer.js";
 import { verifyGoogleToken } from "../../common/utils/google.js";
 import { hashedPassword, comparePassword } from "../../common/utils/hash.js";
@@ -32,8 +31,6 @@ async function register(userName, email, password) {
     const otp = generateOTP();
 
     await authRepo.createOTP(otp, createdUser._id, 5);
-
-    console.log(otp);
 
     sendMail(createdUser.email, "Your OTP", `<h3>Your OTP Code is ${otp}</h3>`);
 
@@ -118,7 +115,11 @@ async function loginWithGoogle(idToken) {
         });
     }
 
-    let userName = (payload.name || payload.email?.split("@")[0] || "user").trim();
+    let userName = (
+        payload.name ||
+        payload.email?.split("@")[0] ||
+        "user"
+    ).trim();
     if (userName.length > 20) {
         userName = userName.slice(0, 20).trim();
     }

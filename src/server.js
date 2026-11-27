@@ -2,6 +2,7 @@ import express from "express";
 import mongoose from "mongoose";
 
 import authRouter from "./app/auth/auth.route.js";
+import userRouter from "./app/user/user.route.js";
 import { connectDB } from "./common/db/connection.js";
 import { PORT } from "./common/config/config.js";
 import { globalErrorHandler } from "./common/error/globalErrorHandler.js";
@@ -11,6 +12,7 @@ await connectDB();
 
 app.use(express.json());
 app.use("/api/auth", authRouter);
+app.use("/api/user", userRouter);
 
 app.use(globalErrorHandler);
 
